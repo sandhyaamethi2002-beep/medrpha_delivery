@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import '../Widgets/card.dart';
 import '../Widgets/date_filter_widget.dart';
 
 class CancelledOrders extends StatefulWidget {
@@ -81,10 +82,24 @@ class _CancelledOrdersState extends State<CancelledOrders> {
 
           const SizedBox(height: 20),
 
-          const Expanded(
-            child: Center(
-              child: Text("No cancelled Orders in selected range", style: TextStyle(color: Colors.grey)),
-            ),
+          OrderCard(
+            date: "02-11-2025",
+            time: "4:47 PM",
+            name: "Demo (1)",
+            mobile: "9511415608",
+            orderId: "17254",
+            amount: "95.00",
+            status: "Confirm",
+            onTap: () {
+
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(
+              //     builder: (_) => ViewDetailPage(orderId: order.orderId),
+              //   ),
+              // );
+
+            }, returnAmount: '', netAmount: '',
           ),
         ],
       ),

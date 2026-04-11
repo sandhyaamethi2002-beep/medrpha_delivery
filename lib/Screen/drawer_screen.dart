@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:medrpha_D/Order/cancelled_orders.dart';
-import 'package:medrpha_D/Order/delivered_orders.dart';
-import 'package:medrpha_D/Screen/contact_us.dart';
-import 'package:medrpha_D/Screen/logout.dart';
+
+import '../Order/cancelled_orders.dart';
+import '../Order/delivered_orders.dart';
 import '../Order/pending_orders.dart';
 import '../Widgets/terms_condition_page.dart';
+import 'contact_us.dart';
+import 'logout.dart';
 
 class DrawerScreen extends StatelessWidget {
   const DrawerScreen({super.key});

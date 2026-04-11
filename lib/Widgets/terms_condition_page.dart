@@ -16,9 +16,9 @@ class TermsConditionPage extends StatelessWidget {
               color: Colors.white
           ),),
       ),
-      body: SafeArea(
+      body: const SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
 
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -33,7 +33,6 @@ class _ProfileHeaderState extends State<ProfileHeader> {
     if (mounted) Navigator.pop(context);
   }
 
-  // --- Gallery/Camera Options dikhane ke liye ---
   void _showPickerOptions() {
     showModalBottomSheet(
       context: context,

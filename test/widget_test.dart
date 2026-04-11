@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 // Changed medrpha_R to medrpha_D below
-import 'package:medrpha_D/main.dart';
+import 'package:delivery/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const MyApp(isLoggedIn: false));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

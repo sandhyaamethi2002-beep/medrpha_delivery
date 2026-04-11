@@ -1,8 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'login_screen.dart';
 
 class LogoutDialog extends StatelessWidget {
   const LogoutDialog({super.key});
+
+  // --- Logout Function ---
+  Future<void> _handleLogout(BuildContext context) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await prefs.clear();
+
+    if (!context.mounted) return;
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+          (route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +36,6 @@ class LogoutDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // --- Red Icon Section ---
             Container(
               height: 70,
               width: 70,
@@ -33,8 +50,6 @@ class LogoutDialog extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-
-            // --- Title ---
             const Text(
               "Logout",
               style: TextStyle(
@@ -44,23 +59,18 @@ class LogoutDialog extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-
-
             const Text(
               "Are you sure you want to logout?",
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey, fontSize: 14),
             ),
             const SizedBox(height: 24),
-
-            // --- Buttons Section ---
             Row(
               children: [
-                // Cancel Button
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: Color(0xFF1A5ED3),
+                      foregroundColor: const Color(0xFF1A5ED3),
                       side: const BorderSide(color: Color(0xFF1A5ED3)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -72,7 +82,6 @@ class LogoutDialog extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                // Logout Button
                 Expanded(
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
@@ -83,11 +92,7 @@ class LogoutDialog extends StatelessWidget {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
-                    onPressed: () {
-                      // Yahan aap apna Logout Logic dalenge (e.g., Auth clear karna)
-                      Navigator.pop(context);
-                      // Example: Get.offAll(() => LoginScreen());
-                    },
+                    onPressed: () => _handleLogout(context),
                     child: const Text(
                       "Logout",
                       style: TextStyle(

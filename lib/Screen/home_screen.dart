@@ -1,12 +1,12 @@
+import 'package:delivery/Screen/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:medrpha_D/Screen/bottom_navbar.dart';
-import 'package:medrpha_D/Screen/drawer_screen.dart';
-import 'package:medrpha_D/Screen/home_banner.dart';
-import 'package:medrpha_D/Screen/profile_screen.dart';
-import 'package:medrpha_D/Widgets/payment_section.dart';
-import 'package:medrpha_D/Widgets/return_section.dart';
 import '../Widgets/order_section.dart';
+import '../Widgets/payment_section.dart';
+import '../Widgets/return_section.dart';
+import 'bottom_navbar.dart';
+import 'drawer_screen.dart';
+import 'home_banner.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,17 +21,17 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> _screens = [
-      SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
+      const SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const HomeBanner(),
-            const SizedBox(height: 10),
-            const OrderSection(isFullPage: false),
-            const PaymentSection(isFullPage: false),
-            const ReturnSection(isFullPage: false),
-            const SizedBox(height: 20),
+            HomeBanner(),
+            SizedBox(height: 10),
+            OrderSection(isFullPage: false),
+            PaymentSection(isFullPage: false),
+            ReturnSection(isFullPage: false),
+            SizedBox(height: 20),
           ],
         ),
       ),

@@ -1,13 +1,30 @@
 import 'package:get/get.dart';
+import '../AppManager/ViewModel/LoginVM/GetDeliveryPersonById_vm.dart';
 
 class ProfileController extends GetxController {
-  final name = "John Doe".obs;
-  final role = "Flutter Developer".obs;
-  final userId = "12345".obs;
-  final phone = "+1 123 456 7890".obs;
-  final address = "123, Flutter Lane, Dart Ville".obs;
 
-  void logout() {
-    // Implement logout functionality
+  final vm = Get.put(GetDeliveryPersonByIdVM());
+
+  RxString name = "".obs;
+  RxString userId = "".obs;
+  RxString phone = "".obs;
+  RxString address = "".obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    loadProfile();
   }
+
+  void loadProfile() async {
+
+    await vm.fetchDeliveryPerson();
+
+    name.value = vm.deliveryPerson.value.dpName ?? "";
+    userId.value = vm.deliveryPerson.value.dpUserId ?? "";
+    phone.value = vm.deliveryPerson.value.dpMobile ?? "";
+    address.value = vm.deliveryPerson.value.dpAddress ?? "";
+  }
+
+  void logout() {}
 }

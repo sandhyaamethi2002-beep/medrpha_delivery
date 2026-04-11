@@ -14,7 +14,6 @@ class ImagePickerWidget extends StatelessWidget {
     return Center(
       child: Stack(
         children: [
-          // The main circle avatar
           CircleAvatar(
             radius: 60,
             backgroundColor: Colors.grey.withOpacity(0.1),

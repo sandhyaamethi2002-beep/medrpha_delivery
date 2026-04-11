@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.medrpha_D"
+    namespace = "com.example.delivery"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

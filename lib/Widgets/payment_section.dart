@@ -1,7 +1,10 @@
+import 'package:delivery/Payment/cash_payment.dart';
+import 'package:delivery/Payment/return_payment.dart';
+import 'package:delivery/Payment/total_payment.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:medrpha_D/Payment/online_payment.dart';
-import 'package:medrpha_D/Payment/view_payment.dart';
+import '../Payment/online_payment.dart';
+import '../Payment/view_payment.dart';
 
 class PaymentSection extends StatelessWidget {
   final bool isFullPage;
@@ -67,9 +70,9 @@ class PaymentSection extends StatelessWidget {
     return [
       _buildIconWithLabel(context, "View Payments", CupertinoIcons.creditcard, Colors.indigo, const ViewPayment()),
       _buildIconWithLabel(context, "Online Payments", CupertinoIcons.device_phone_portrait, Colors.pinkAccent, const OnlinePayment()),
-      _buildIconWithLabel(context, "Cash Payments", CupertinoIcons.money_dollar, Colors.green.shade600, null),
-      _buildIconWithLabel(context, "Total Payments", CupertinoIcons.sum, Colors.purple.shade600, null),
-      _buildIconWithLabel(context, "Return Payments", CupertinoIcons.arrow_2_squarepath, Colors.blueGrey, null),
+      _buildIconWithLabel(context, "Cash Payments", CupertinoIcons.money_dollar, Colors.green.shade600, const CashPayment()),
+      _buildIconWithLabel(context, "Total Payments", CupertinoIcons.sum, Colors.purple.shade600, const TotalPayment()),
+      _buildIconWithLabel(context, "Return Payments", CupertinoIcons.arrow_2_squarepath, Colors.blueGrey,const ReturnPayment()),
     ];
   }
 
